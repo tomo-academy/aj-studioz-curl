@@ -68,6 +68,19 @@ export function detectAPIProvider(
 
   // Google APIs
   if (urlLower.includes("googleapis.com")) {
+    // Check if it's specifically Gemini
+    if (urlLower.includes("generativelanguage.googleapis.com") && urlLower.includes("gemini")) {
+      const model = url.match(/models\/(gemini-[^:]+)/)?.[1] || "gemini"
+      return {
+        brand: "Google Gemini",
+        provider: "Gemini AI",
+        model: model,
+        endpoint: extractEndpoint(url),
+        region: "Global",
+        documentationUrl: "https://ai.google.dev/docs",
+      }
+    }
+    
     return {
       brand: "Google",
       provider: "Google APIs",

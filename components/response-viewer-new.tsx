@@ -230,6 +230,15 @@ export default function ResponseViewerNew({ response, isLoading, requestData }: 
                     )
                   }
                   
+                  // Google Gemini format
+                  if (data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+                    return (
+                      <p className="text-xs text-red-500 font-mono whitespace-pre-wrap break-words">
+                        {data.candidates[0].content.parts[0].text}
+                      </p>
+                    )
+                  }
+                  
                   // Generic message/content fields
                   if (data?.message?.content) {
                     return (
